@@ -32,6 +32,14 @@ class FakeChild extends EventEmitter {
 }
 
 function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+async function waitFor(check, timeoutMs = 1500) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (check()) return;
+    await delay(5);
+  }
+  assert.fail('condition not reached within ' + timeoutMs + 'ms');
+}
 
 test('parses CSV and unsupported numeric fields safely', () => {
   assert.deepEqual(parseCsv('5, 51, 300, 32607, 91.3, "NVIDIA, RTX"'),
@@ -56,7 +64,7 @@ test('configures the continuous low overhead query and exposes numeric MiB/watt/
   const empty = gpu.configure(1);
   assert.deepEqual(empty, { gpu: null, gpuTemp: null, gpuPower: null,
     vramUsed: null, vramTotal: null, gpuName: null, gpuAt: null });
-  await delay(10);
+  await waitFor(() => gpu.status().gpu === 42);
   assert.equal(spawnArgs.exe, 'nvidia-smi.exe');
   assert.ok(spawnArgs.args.includes('--loop=1'));
   assert.ok(spawnArgs.args.some(arg => arg.includes('utilization.gpu,temperature.gpu,memory.used,memory.total,power.draw,name')));
@@ -85,11 +93,11 @@ test('deduplicates configuration, invalidates a timed-out sample, and restarts w
   gpu.configure(1);
   gpu.configure(1);
   assert.equal(starts, 1);
-  await delay(15);
+  await waitFor(() => gpu.status().gpu === 42);
   assert.equal(gpu.status().gpu, 42);
-  await delay(45);
+  await waitFor(() => gpu.status().gpu === null);
   assert.equal(gpu.status().gpu, null);
-  await delay(30);
+  await waitFor(() => starts >= 2);
   assert.ok(starts >= 2, 'should retry after the sample watchdog expires');
   assert.equal(children[0].killed, true);
 });
@@ -110,7 +118,7 @@ test('retries an unexpectedly exited process and stops retries on close', async 
     }
   });
   gpu.configure(1);
-  await delay(35);
+  await waitFor(() => starts >= 2);
   assert.ok(starts >= 2);
   await gpu.close();
   const stoppedAt = starts;
