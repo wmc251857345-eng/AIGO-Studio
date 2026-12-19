@@ -19,3 +19,6 @@
 *.tmp
 .DS_Store
 Thumbs.db
+
+# 旧直驱版遗留的数据目录
+/studio/
