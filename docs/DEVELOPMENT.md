@@ -114,7 +114,7 @@ AigoStudio.exe (托盘 / WinForms)
 
 ```powershell
 cd app
-npm test               # 41 项：硬件识别、协议解析、JPEG 定量、12 套主题渲染、GPU/天气解析等
+npm test               # 43 项：硬件识别、协议解析、JPEG 定量、12 套主题渲染、GPU/天气解析等
 ```
 
 - 缺少 `assets/dream/` 时，2 项本机片源测试自动跳过；
