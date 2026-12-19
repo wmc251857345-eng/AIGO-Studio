@@ -11,7 +11,7 @@ using System.Windows.Forms;
 // 无需管理员权限，不写系统目录，首次运行约需数秒。
 static class AppHost
 {
-    const string Version = "1.0.0";
+    const string Version = "1.0.1";
 
     [STAThread]
     static int Main(string[] args)

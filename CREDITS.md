@@ -10,15 +10,15 @@ AIGO Studio 的程序源码以 MIT License 发布。以下随附内容遵循各�
 | 由极光帧派生的「极光观测站」「霓光双生」默认画面 | 程序运行时渲染 | 同上，CC BY-SA 2.0 |
 | Space Grotesk 字体 `Space.ttf` | `app/assets/` | SIL Open Font License 1.1，见 `app/assets/OFL.txt` |
 | 主题背景 `cat.png` `city.png` `dawn.png` `gear.png` `night.png` `rail.png` | `app/assets/` | 由图像生成工具制作，随项目以 MIT License 提供 |
+| 「绮丽幻梦」左右屏视频帧 `left001.jpg`–`left146.jpg`、`right001.jpg`–`right100.jpg` | `app/assets/dream/` | 由用户自备视频抽帧生成，随项目提供；如用于商业分发请自行确认原素材授权 |
+| 「星野电车」`local/tram01.jpg`–`tram33.jpg`（及源视频 `Midnight-Tram.mp4`） | `app/local/` | 来自 [Midnight Tram](https://motionbgs.com/midnight-tram)，随项目提供 |
+| 原厂风格视频片段（赛博漫游、星际纪元：镜像、潜入蔚蓝：分屏、月光林地：古殿、陨石带穿行） | `app/themes/` | 由 AIGO DualScreen 媒体派生，随项目提供 |
 | 程序图标 `studio.ico` | `app/assets/` | 项目自制 |
 | Node.js 运行时 | 安装包 / 构建输入 | Node.js 许可，见 `app/NODE-LICENSE.txt` |
 | `@napi-rs/canvas` 及平台二进制 | `node_modules/` | MIT License |
 
-## 仅在作者本机保留、不分发的内容
+## 不入库的本机内容
 
-- **「绮丽幻梦」视频帧**（`assets/dream/`）：由用户自备视频抽帧生成，版权归原素材权利人，不纳入仓库、源码包或公开安装包。
-- **「星野电车」**（`local/tram*.jpg` 与 `Midnight-Tram.mp4`）：来自 Midnight Tram，仅限本机个人使用，不纳入仓库或公开安装包。
-- **原厂风格主题片段**（`themes/` 下的 5 套视频片段）：由原厂 AIGO DualScreen 媒体派生，仅限本机个人使用，不纳入仓库或公开安装包。
 - **本机硬件信息**（真实 `hardware.json`）：包含设备序列号，仓库只提供 `app/hardware.example.json` 模板；程序首次启动会在本机自动识别并生成。
 
 ## 数据服务

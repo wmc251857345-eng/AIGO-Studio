@@ -12,7 +12,7 @@
 │  └─ images/               README 使用的产品截图
 ├─ app/                     完整应用源码，也是便携运行的根目录
 │  ├─ server.js             本地 HTTP 服务、渲染调度与设备编排
-│  ├─ render.js / duet.js / dream.js   10 套主题的双屏绘制
+│  ├─ render.js / duet.js / dream.js   12 套主题的双屏绘制
 │  ├─ profile.js / weather.js / gpu.js / media.js / playback.js
 │  ├─ device.js             双屏生命周期、重连与健康检查
 │  ├─ discovery.js / Discover.cs       只读枚举 HID 接口与序列号
@@ -76,19 +76,19 @@ cd app
 npm ci
 Copy-Item (Get-Command node).Source .\node.exe   # 准备运行时（构建产物，不入库）
 ./build.ps1                                     # AigoStudio.exe / DirectHid.exe / Discover.exe
-./build-single.ps1                              # ../release/AIGO-Studio-1.0.0-win-x64.exe
+./build-single.ps1                              # ../release/AIGO-Studio-1.0.1-win-x64.exe
 ```
 
 `build-single.ps1` 会把运行所需的 JS、`public/`、公共 `assets/`、`node_modules/`、`node.exe` 与三个本机 EXE 打成 ZIP，追加到 `AppHost.exe` 尾部：
 
 - 首次运行解压到 `%LOCALAPPDATA%\AIGO Studio\app`，写入 `.payload` 版本标记；
 - 之后的启动只校验标记并拉起 `AigoStudio.exe`；
-- 解压路径做了 `../` 越界校验；ZIP 不含个人素材、`data/` 和 `hardware.json`；
+- 解压路径做了 `../` 越界校验；ZIP 含全部 12 套主题素材，但不含 `data/` 和 `hardware.json`；
 - 输出目录同时生成 `.sha256` 校验文件。
 
 `AppHost.cs` 中的 `Version` 必须与 `app/package.json` 的 `version` 一致，脚本会检查。
 
-> 本机自用包：把个人素材（`app/assets/dream/`、`app/local/`、`app/themes/`）放好后执行 `./build-single.ps1 -IncludePrivate -Output ..\release\AIGO-Studio-1.0.0-win-x64-personal.exe`，即可生成包含「绮丽幻梦」等本机片源的完整单文件 EXE。这类素材已在 `.gitignore` 中忽略，**不要上传到公开仓库或 Release**。
+> 「绮丽幻梦」素材位于 `app/assets/dream/`，「星野电车」位于 `app/local/`，原厂风格视频片段位于 `app/themes/`；它们随仓库与安装包一起提供，打包脚本会自动包含。
 
 ## 架构与数据流
 
@@ -114,7 +114,7 @@ AigoStudio.exe (托盘 / WinForms)
 
 ```powershell
 cd app
-npm test               # 41 项：硬件识别、协议解析、JPEG 定量、10 套主题渲染、GPU/天气解析等
+npm test               # 41 项：硬件识别、协议解析、JPEG 定量、12 套主题渲染、GPU/天气解析等
 ```
 
 - 缺少 `assets/dream/` 时，2 项本机片源测试自动跳过；
@@ -127,7 +127,7 @@ npm test               # 41 项：硬件识别、协议解析、JPEG 定量、10
 
 | 现象 | 排查方向 |
 | --- | --- |
-| 单文件 EXE 双击无窗口 | 先手动执行 `AIGO-Studio-1.0.0-win-x64.exe /extract-only`；查看 `%LOCALAPPDATA%\AIGO Studio\app` 是否完整、`.payload` 是否存在 |
+| 单文件 EXE 双击无窗口 | 先手动执行 `AIGO-Studio-1.0.1-win-x64.exe /extract-only`；查看 `%LOCALAPPDATA%\AIGO Studio\app` 是否完整、`.payload` 是否存在 |
 | 启动器等待超时 | 看 `data/studio-direct.log` 与 `backend-status.txt`；常见是副屏未枚举、序列号不匹配、另一套程序占用端口 39321 |
 | 只识别到一块屏 | 运行 `Discover.exe` 对照序列号；检查 `hardware.json`；确认没有其他 HID 占用程序 |
 | 更换机器后黑屏 | 删除旧的 `hardware.json` 让程序重新识别；不同批次副屏序列号不同 |

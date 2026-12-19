@@ -1,6 +1,6 @@
 {
   "name": "aigo-studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AIGO Studio — AIGO 星璨大岚机箱双副屏主题与硬件监控",
   "private": true,
   "main": "server.js",

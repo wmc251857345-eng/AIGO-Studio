@@ -14,9 +14,6 @@
 /app/preview-data/
 /app/check-data/
 /app/hardware.json
-/app/themes/
-/app/local/
-/app/assets/dream/
 # 日志与临时文件
 *.log
 *.tmp

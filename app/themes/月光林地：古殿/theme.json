@@ -1,0 +1,20 @@
+{
+  "name": "月光林地：古殿",
+  "id": "1781145161183",
+  "mode": "mirror",
+  "builtAt": 1793457919052,
+  "src": [
+    "C:\\Users\\Administrator\\AppData\\Roaming\\aigo_dual_screen\\media\\background\\2026-06-11_09-33-45-802.mp4",
+    "C:\\Users\\Administrator\\AppData\\Roaming\\aigo_dual_screen\\media\\background\\2026-06-11_09-33-45-802.mp4"
+  ],
+  "screens": [
+    {
+      "dir": "themes/月光林地：古殿/s1",
+      "count": 102
+    },
+    {
+      "dir": "themes/月光林地：古殿/s2",
+      "count": 102
+    }
+  ]
+}

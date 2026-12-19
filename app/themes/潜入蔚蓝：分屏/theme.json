@@ -1,0 +1,20 @@
+{
+  "name": "潜入蔚蓝：分屏",
+  "id": "1781145026431",
+  "mode": "split",
+  "builtAt": 1793457918439,
+  "src": [
+    "C:\\Users\\Administrator\\AppData\\Roaming\\aigo_dual_screen\\media\\background\\2026-06-11_09-33-22-609.mp4",
+    "C:\\Users\\Administrator\\AppData\\Roaming\\aigo_dual_screen\\media\\background\\2026-06-11_09-33-22-609.mp4"
+  ],
+  "screens": [
+    {
+      "dir": "themes/潜入蔚蓝：分屏/s1",
+      "count": 102
+    },
+    {
+      "dir": "themes/潜入蔚蓝：分屏/s2",
+      "count": 102
+    }
+  ]
+}

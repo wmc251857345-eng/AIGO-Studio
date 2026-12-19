@@ -1,0 +1,20 @@
+{
+  "name": "赛博漫游",
+  "id": "1781144981170",
+  "mode": "split",
+  "builtAt": 1793457917690,
+  "src": [
+    "C:\\Users\\Administrator\\AppData\\Roaming\\aigo_dual_screen\\media\\background\\2026-06-11_09-32-27-224.mp4",
+    "C:\\Users\\Administrator\\AppData\\Roaming\\aigo_dual_screen\\media\\background\\2026-06-11_09-32-19-513.mp4"
+  ],
+  "screens": [
+    {
+      "dir": "themes/赛博漫游/s1",
+      "count": 102
+    },
+    {
+      "dir": "themes/赛博漫游/s2",
+      "count": 102
+    }
+  ]
+}
