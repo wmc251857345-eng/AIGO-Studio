@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>AIGO Studio — 双屏控制台</title>
+    <link rel="stylesheet" href="/studio/style.css" />
+  </head>
+  <body>
+    <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3Z" />
+        <path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" />
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+        <path d="m3 12 9 5 9-5M3 16l9 5 9-5" />
+      </symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" /></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.1 8.1 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8.1 8.1 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7.5 7.5 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8.1 8.1 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8.1 8.1 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7.5 7.5 0 0 1 0 2Z"
+          transform="translate(-1.7 -1.7) scale(1.14)"
+        />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        />
+      </symbol>
+      <symbol id="i-overcast" viewBox="0 0 24 24">
+        <path d="M7 18a5 5 0 1 1 0-10 6 6 0 0 1 11.5 1.5 4.3 4.3 0 1 1 0 8.5Z" />
+      </symbol>
+      <symbol id="i-rain" viewBox="0 0 24 24">
+        <path d="M5 15a4 4 0 1 1 1.5-8 6 6 0 0 1 11.6 1 3.6 3.6 0 1 1 .9 7M9 14l-2 5m6-3-2 5m6-7-2 5" />
+      </symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24">
+        <path
+          d="M12 2v20M4 7l16 10M4 17 20 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-5m13 8-4 1 1 5M4 13l4 1-1 5m13-8-4-1 1-5"
+        />
+      </symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24">
+        <path d="M7.5 18H6a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 17.5 9a4.5 4.5 0 1 1 .5 9h-2" />
+        <path d="m9 16 3-3 3 3m-3-3v8" />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M4 17v-5h5" />
+        <path d="M5.6 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.4-3" />
+      </symbol>
+      <symbol id="i-power" viewBox="0 0 24 24">
+        <path d="M12 2v10" />
+        <path d="M6.2 5.8a8 8 0 1 0 11.6 0" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M20.8 8.8c0 5.4-8.8 11-8.8 11s-8.8-5.6-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 16V4m-4 4 4-4 4 4" />
+        <path d="M4 16v4h16v-4" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="13" rx="2" />
+        <path d="M8 21h8m-4-4v4" />
+      </symbol>
+    </svg>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#home" aria-label="AIGO Studio 首页">
+          <span class="brand-mark"><i></i><i></i></span>
+          <span><strong>AIGO</strong><small>STUDIO / 双屏工作台</small></span>
+        </a>
+        <div class="nav-label">工作空间</div>
+        <nav class="primary-nav" aria-label="主导航">
+          <button class="nav-item active" data-page="home">
+            <svg><use href="#i-grid" /></svg><span>总览</span><kbd>01</kbd>
+          </button>
+          <button class="nav-item" data-page="themes">
+            <svg><use href="#i-layers" /></svg><span>主题库</span><kbd>02</kbd>
+          </button>
+          <button class="nav-item" data-page="personalize">
+            <svg><use href="#i-spark" /></svg><span>个性化</span><kbd>03</kbd>
+          </button>
+          <button class="nav-item" data-page="monitor">
+            <svg><use href="#i-activity" /></svg><span>运行监测</span><kbd>04</kbd>
+          </button>
+          <button class="nav-item" data-page="settings">
+            <svg><use href="#i-settings" /></svg><span>设置与诊断</span><kbd>05</kbd>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="device-mini">
+            <div class="device-mini-icon">
+              <svg><use href="#i-monitor" /></svg>
+            </div>
+            <div class="device-mini-copy">
+              <strong>双屏设备</strong
+              ><span><i class="status-dot" id="sideDot"></i><span id="sideState">正在连接</span></span>
+            </div>
+            <button class="icon-button" id="reconnectBtn" title="重新连接" aria-label="重新连接">
+              <svg><use href="#i-refresh" /></svg>
+            </button>
+          </div>
+          <div class="profile">
+            <div class="profile-mark">A</div>
+            <div><strong>本地工作站</strong><span>仅此设备可见</span></div>
+            <span class="privacy-dot"></span>
+          </div>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            <span>工作空间</span><span class="crumb-slash">/</span><strong id="pageTitle">总览</strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="local-badge"><i></i> 本地运行</span><span class="top-divider"></span
+            ><time id="clock">--:--</time
+            ><button class="icon-button mobile-menu" id="menuBtn" aria-label="打开导航">
+              <svg><use href="#i-grid" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="content">
+          <section class="page active" id="page-home">
+            <div class="welcome-row">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> AIGO DISPLAY SYSTEM</div>
+                <h1>星璨大岚 <em>双屏版</em></h1>
+                <p class="intro"><span id="liveNote">本机渲染预览 · 每屏 725 × 360</span></p>
+              </div>
+              <div class="welcome-date">
+                <span id="todayDate">—</span><strong id="todayWeekday">—</strong>
+              </div>
+            </div>
+            <section class="preview-section">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow muted-eyebrow">LIVE DISPLAY</div>
+                  <h2>双屏预览</h2>
+                </div>
+                <div class="preview-actions">
+                  <span class="live-pill"><i></i> 本机渲染</span
+                  ><button class="text-action" data-goto="personalize">
+                    编辑显示 <svg><use href="#i-arrow" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="dual-preview" id="dualPreview">
+                <div class="screen-frame">
+                  <div class="frame-top">
+                    <span><i class="screen-light"></i> DISPLAY 01</span><span>725 × 360</span>
+                  </div>
+                  <div class="frame-image">
+                    <img id="frame0" alt="左侧屏幕实时预览" />
+                    <div class="frame-placeholder"><span class="loader"></span><span>等待画面</span></div>
+                  </div>
+                </div>
+                <div class="screen-frame">
+                  <div class="frame-top">
+                    <span><i class="screen-light"></i> DISPLAY 02</span><span>725 × 360</span>
+                  </div>
+                  <div class="frame-image">
+                    <img id="frame1" alt="右侧屏幕实时预览" />
+                    <div class="frame-placeholder"><span class="loader"></span><span>等待画面</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-footer">
+                <div class="preview-caption">
+                  <span class="theme-swatch"></span><span>当前主题</span
+                  ><strong id="activeThemeName">正在读取</strong><span class="caption-sep">·</span
+                  ><span id="frameUpdated">等待首帧</span>
+                </div>
+                <button class="square-action" id="refreshBtn" title="立即刷新画面" aria-label="立即刷新画面">
+                  <svg><use href="#i-refresh" /></svg>
+                </button>
+              </div>
+            </section>
+            <section class="overview-grid">
+              <article class="overview-card weather-card">
+                <div class="card-top">
+                  <div>
+                    <div class="eyebrow muted-eyebrow">LOCAL WEATHER</div>
+                    <h3>本地天气</h3>
+                  </div>
+                  <div class="weather-icon">
+                    <svg><use id="weatherGlyph" href="#i-refresh" /></svg>
+                  </div>
+                </div>
+                <div class="weather-main">
+                  <strong id="weatherTemp">—°</strong><span id="weatherCondition">读取中</span>
+                </div>
+                <div class="card-bottom">
+                  <span id="weatherCity">—</span><span class="weather-updated" id="weatherUpdated">—</span>
+                </div>
+                <div class="stale-note hidden" id="weatherStale"></div>
+              </article>
+              <article class="overview-card metric-card">
+                <div class="card-top">
+                  <div>
+                    <div class="eyebrow muted-eyebrow">SYSTEM HEALTH</div>
+                    <h3>运行状态</h3>
+                  </div>
+                  <span class="status-tag" id="healthTag"><i></i> 读取中</span>
+                </div>
+                <div class="metric-row">
+                  <div>
+                    <span>处理器</span><strong><b id="cpuValue">—</b><small>%</small></strong>
+                  </div>
+                  <div>
+                    <span>显卡</span><strong><b id="gpuPercent">—</b><small>%</small></strong>
+                  </div>
+                  <div>
+                    <span>内存</span><strong><b id="ramValue">—</b><small>%</small></strong>
+                  </div>
+                </div>
+                <div class="metric-bars">
+                  <div class="meter"><i id="cpuBar"></i></div>
+                  <div class="meter"><i id="gpuBar"></i></div>
+                  <div class="meter"><i id="ramBar"></i></div>
+                </div>
+                <div class="card-bottom">
+                  <span id="deviceSummary">双屏设备状态</span><span id="metricAt">—</span>
+                </div>
+              </article>
+              <article class="overview-card quick-card">
+                <div class="eyebrow muted-eyebrow">QUICK CONTROL</div>
+                <h3>快捷操作</h3>
+                <div class="quick-actions">
+                  <button class="quick-button" id="pauseBtn">
+                    <span class="quick-icon pause-icon" id="pauseGlyph">Ⅱ</span
+                    ><span id="pauseText">暂停传输</span></button
+                  ><button class="quick-button" id="reconnectQuick">
+                    <span class="quick-icon"
+                      ><svg><use href="#i-refresh" /></svg></span
+                    ><span>重新连接</span></button
+                  ><button class="quick-button" id="exitBtn">
+                    <span class="quick-icon exit-icon"
+                      ><svg><use href="#i-power" /></svg></span
+                    ><span>退出程序</span>
+                  </button>
+                </div>
+              </article>
+            </section>
+            <section class="theme-strip">
+              <div class="section-heading compact">
+                <div>
+                  <div class="eyebrow muted-eyebrow">CURATED FOR YOU</div>
+                  <h2>精选主题</h2>
+                </div>
+                <button class="text-action" data-goto="themes">
+                  探索主题库 <svg><use href="#i-arrow" /></svg>
+                </button>
+              </div>
+              <div class="theme-row" id="homeThemes"></div>
+            </section>
+          </section>
+          <section class="page" id="page-themes">
+            <div class="page-head">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> THEME LIBRARY</div>
+                <h1>主题库</h1>
+                <p class="intro">为你的显示面板选择一套视觉语言。收藏的主题会保存在本机配置中。</p>
+              </div>
+              <div class="theme-count"><strong id="themeCount">0</strong><span>套可用主题</span></div>
+            </div>
+            <div class="filter-row">
+              <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">全部主题</button
+                ><button class="filter-tab" data-filter="favorite">
+                  <svg><use href="#i-heart" /></svg> 我的收藏</button
+                ><button class="filter-tab" data-filter="自然">自然</button
+                ><button class="filter-tab" data-filter="监测">监测</button>
+              </div>
+              <span class="subtle-label">点击主题即可应用</span>
+            </div>
+            <div class="theme-grid" id="themeGrid"></div>
+            <div class="empty-state hidden" id="themeEmpty">还没有可显示的主题</div>
+          </section>
+          <section class="page" id="page-personalize">
+            <div class="page-head">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> DISPLAY PERSONALIZATION</div>
+                <h1>个性化</h1>
+                <p class="intro">左屏视频上限 80 MB，循环前 30 秒。竖屏视频保留完整画面，两侧自动补景。</p>
+              </div>
+              <button class="button secondary" id="savePersonalBtn">
+                <svg><use href="#i-check" /></svg> 保存设置
+              </button>
+            </div>
+            <div class="duet-tools">
+              <div>
+                <div class="eyebrow muted-eyebrow">DISPLAY 01　/　02</div>
+                <h2 id="duetTitle">左屏放映，右屏监测</h2>
+                <p id="duetInfo">选择或导入视频，启用「霓光双生」</p>
+              </div>
+              <div class="duet-actions">
+                <button id="useDream" class="button secondary" hidden>绮丽幻梦</button>
+                <select class="select-input" id="clip" aria-label="左屏视频"></select>
+                <button class="button secondary" id="useClip">霓光双生</button>
+                <label class="button" id="leftUpload" for="leftFile"
+                  ><svg><use href="#i-upload" /></svg><span id="leftText">导入左屏视频</span></label
+                >
+                <input type="file" id="leftFile" class="visually-hidden" accept="video/*" />
+              </div>
+            </div>
+            <div class="personal-layout">
+              <div class="personal-preview-card">
+                <div class="section-heading">
+                  <div>
+                    <div class="eyebrow muted-eyebrow">LAYOUT PREVIEW</div>
+                    <h2>文字布局</h2>
+                  </div>
+                  <span class="preview-note">拖动文字调整位置</span>
+                </div>
+                <div class="layout-stage-wrap">
+                  <div class="layout-stage" id="layoutStage">
+                    <div id="duetLive">
+                      <img id="duetL" alt="左屏视频" /><img id="duetR" alt="右屏监测" />
+                    </div>
+                    <div class="layout-backdrop" id="layoutBackdrop"></div>
+                    <div class="stage-screen screen-left"></div>
+                    <div class="stage-screen screen-right"></div>
+                    <div class="stage-label" id="stageLabel" draggable="false">AIGO · STUDIO</div>
+                  </div>
+                  <div class="stage-dim"></div>
+                </div>
+                <div class="duet-note" id="duetNote">
+                  左屏不叠加文字，右屏随系统采样更新。其他主题可自由添加文字。
+                </div>
+                <div class="stage-coords">
+                  <span>位置</span><strong><b id="xRead">0</b> <i>,</i> <b id="yRead">0</b> px</strong
+                  ><span class="stage-tip">双屏合计 1450 × 360 px</span>
+                </div>
+              </div>
+              <div class="settings-card">
+                <div class="settings-group">
+                  <div class="setting-heading">
+                    <div>
+                      <h3>显示亮度</h3>
+                      <p>调整画面软件亮度</p>
+                    </div>
+                    <strong class="setting-value"><b id="brightnessRead">80</b><small>%</small></strong>
+                  </div>
+                  <input class="range-control" id="brightness" type="range" min="20" max="100" step="1" />
+                  <div class="range-ends"><span>柔和</span><span>明亮</span></div>
+                  <div id="dreamMode" hidden>
+                    <div class="preference-row">
+                      <div><strong>右屏数据</strong><span>关闭后只播放珂莱塔</span></div>
+                      <label class="switch"
+                        ><input type="checkbox" id="dreamStats" aria-label="右屏数据" /><span></span
+                      ></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="settings-group">
+                  <div class="setting-heading">
+                    <div>
+                      <h3>个性文字</h3>
+                      <p>可拖动文字或添加实时读数</p>
+                    </div>
+                  </div>
+                  <label class="field-label" for="labelText">显示内容</label
+                  ><input
+                    class="text-input"
+                    id="labelText"
+                    maxlength="50"
+                    placeholder="例如：AIGO · STUDIO"
+                  />
+                  <div class="widget-row">
+                    <button data-widget="CPU {CPU}">处理器</button
+                    ><button data-widget="RAM {RAM}">内存</button><button data-widget="{天气}">天气</button
+                    ><button data-widget="{时间}">时钟</button><button data-widget="">清空</button>
+                  </div>
+                  <div class="fields-two">
+                    <div>
+                      <label class="field-label" for="fontSelect">字体</label
+                      ><select class="select-input" id="fontSelect">
+                        <option>Microsoft YaHei</option>
+                        <option>Segoe UI</option>
+                        <option>Arial</option>
+                        <option>Georgia</option>
+                        <option>Consolas</option>
+                        <option>system-ui</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="fontSize">字号 <span id="sizeRead">28</span> px</label
+                      ><input class="range-control" id="fontSize" type="range" min="14" max="64" step="1" />
+                    </div>
+                  </div>
+                  <div class="fields-two color-position">
+                    <div>
+                      <label class="field-label" for="labelColor">文字颜色</label>
+                      <div class="color-wrap">
+                        <input id="labelColor" type="color" /><span id="colorRead">#f7f7f2</span>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="field-label" for="backgroundFile">自定义背景</label
+                      ><label class="upload-control" for="backgroundFile"
+                        ><svg><use href="#i-upload" /></svg
+                        ><span id="backgroundName">选择图片或视频</span></label
+                      ><input
+                        class="visually-hidden"
+                        id="backgroundFile"
+                        type="file"
+                        accept="image/*,video/*"
+                      />
+                    </div>
+                  </div>
+                  <button class="button subtle-button" id="clearBackground">移除自定义背景</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="page" id="page-monitor">
+            <div class="page-head">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> SYSTEM MONITOR</div>
+                <h1>运行监测</h1>
+                <p class="intro">查看双屏设备连接状态、帧传输计数与最近一次向驱动提交的时间。</p>
+              </div>
+              <span class="status-tag" id="monitorTag"><i></i> 正在读取</span>
+            </div>
+            <div class="monitor-hero">
+              <div class="monitor-copy">
+                <div class="eyebrow muted-eyebrow">DEVICE OVERVIEW</div>
+                <h2 id="monitorHeadline">双屏设备</h2>
+                <p id="monitorMessage">状态信息读取中…</p>
+                <button class="button secondary" id="monitorReconnect">
+                  <svg><use href="#i-refresh" /></svg> 重新连接设备
+                </button>
+              </div>
+              <div class="monitor-art">
+                <div class="monitor-display"><i></i><i></i></div>
+                <span>DUAL DISPLAY / 01—02</span>
+              </div>
+            </div>
+            <div class="device-grid" id="deviceGrid"></div>
+            <div class="monitor-bottom">
+              <article class="data-card">
+                <div class="eyebrow muted-eyebrow">WEATHER SOURCE</div>
+                <h3 id="weatherSource">天气信息来源</h3>
+                <p id="weatherObserved">等待数据</p>
+                <span id="weatherMessage" class="subtle-label"></span>
+              </article>
+              <article class="data-card">
+                <div class="eyebrow muted-eyebrow">SYSTEM METRICS</div>
+                <h3>性能采样</h3>
+                <div class="mini-metrics">
+                  <span>处理器<strong id="cpuValue2">—</strong></span
+                  ><span>内存<strong id="ramValue2">—</strong></span>
+                </div>
+                <p id="gpuValue">显卡采样中</p>
+                <p id="metricsObserved">等待数据</p>
+              </article>
+            </div>
+          </section>
+          <section class="page" id="page-settings">
+            <div class="page-head">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> SETTINGS & DIAGNOSTICS</div>
+                <h1>设置与诊断</h1>
+                <p class="intro">传输、天气与显示行为。更改自动保存。开机启动选项位于系统托盘右键菜单。</p>
+              </div>
+            </div>
+            <div class="settings-columns">
+              <div class="settings-card full-card">
+                <div class="card-title">
+                  <div>
+                    <div class="eyebrow muted-eyebrow">BEHAVIOR</div>
+                    <h2>运行偏好</h2>
+                  </div>
+                </div>
+                <div class="preference-list">
+                  <div class="preference-row">
+                    <div><strong>动画</strong><span>允许主题动画持续播放</span></div>
+                    <label class="switch"><input id="animationToggle" type="checkbox" /><span></span></label>
+                  </div>
+                  <div class="preference-row">
+                    <div><strong>视频节能</strong><span>独立双屏视频降至每秒 5 帧</span></div>
+                    <label class="switch"
+                      ><input type="checkbox" id="ecoToggle" aria-label="视频节能" /><span></span
+                    ></label>
+                  </div>
+                  <div class="preference-row">
+                    <div><strong>夜间调暗</strong><span>22:00 — 07:00 降低显示亮度</span></div>
+                    <label class="switch"><input id="nightToggle" type="checkbox" /><span></span></label>
+                  </div>
+                  <div class="preference-row">
+                    <div><strong>暂停传输</strong><span>暂停期间不向设备推送新画面</span></div>
+                    <label class="switch"><input id="pausedToggle" type="checkbox" /><span></span></label>
+                  </div>
+                  <div class="preference-row">
+                    <div><strong>主题轮播</strong><span>按指定间隔自动切换主题</span></div>
+                    <select class="select-input small-select" id="rotateSelect">
+                      <option value="0">关闭</option>
+                      <option value="5">每 5 分钟</option>
+                      <option value="15">每 15 分钟</option>
+                      <option value="30">每 30 分钟</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="settings-group">
+                  <div class="setting-heading">
+                    <div>
+                      <h3>天气刷新间隔</h3>
+                      <p>后台天气数据更新频率</p>
+                    </div>
+                    <strong class="setting-value"><b id="minutesRead">15</b><small>分钟</small></strong>
+                  </div>
+                  <input class="range-control" id="weatherMinutes" type="range" min="5" max="60" step="5" />
+                  <div class="range-ends"><span>5 分钟</span><span>60 分钟</span></div>
+                </div>
+                <div class="settings-group">
+                  <div class="setting-heading">
+                    <div>
+                      <h3>监测采样间隔</h3>
+                      <p>CPU、内存与显卡采样周期，独立于动画</p>
+                    </div>
+                    <strong class="setting-value"><b id="intervalRead">5</b><small>秒</small></strong>
+                  </div>
+                  <input class="range-control" id="sampleInterval" type="range" min="2" max="30" step="1" />
+                  <div class="range-ends"><span>2 秒</span><span>30 秒</span></div>
+                </div>
+                <div class="settings-group city-group">
+                  <label class="field-label" for="cityInput">天气城市</label>
+                  <div class="city-line">
+                    <input class="text-input" id="cityInput" maxlength="40" placeholder="例如：上海" /><button
+                      class="button secondary"
+                      id="saveCity"
+                    >
+                      更新城市
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="settings-card full-card diagnostics-card">
+                <div class="card-title">
+                  <div>
+                    <div class="eyebrow muted-eyebrow">DIAGNOSTICS</div>
+                    <h2>连接与配置</h2>
+                  </div>
+                  <span class="subtle-label">本地控制服务</span>
+                </div>
+                <div class="diagnostic-state">
+                  <span class="diagnostic-icon"
+                    ><svg><use href="#i-monitor" /></svg
+                  ></span>
+                  <div>
+                    <strong id="diagnosticHeadline">检查连接状态</strong>
+                    <p id="diagnosticMessage">读取设备和服务状态中…</p>
+                  </div>
+                  <span class="status-tag" id="diagnosticTag"><i></i> 检查中</span>
+                </div>
+                <div class="diagnostic-actions">
+                  <button class="button secondary" id="refreshData">
+                    <svg><use href="#i-refresh" /></svg> 刷新状态</button
+                  ><button class="button secondary" id="exportConfig">
+                    <svg><use href="#i-upload" /></svg> 导出配置</button
+                  ><label class="button secondary import-button"
+                    ><svg><use href="#i-arrow" /></svg> 导入配置<input
+                      id="importConfig"
+                      class="visually-hidden"
+                      type="file"
+                      accept="application/json,.json" /></label
+                  ><button class="button danger" id="resetConfig">恢复默认设置</button>
+                </div>
+                <div class="diagnostic-summary" id="diagnosticSummary"></div>
+                <div class="log-panel">
+                  <div class="log-heading"><span>最近事件</span><span id="logCount">0 条</span></div>
+                  <div id="logList" class="log-list"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <footer class="footer">
+            <span>© AIGO STUDIO</span><span>本地控制 · 不上传个人数据</span
+            ><span id="footerStatus">状态同步中</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/studio/app.js" defer></script>
+  </body>
+</html>

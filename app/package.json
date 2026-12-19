@@ -1,0 +1,20 @@
+{
+  "name": "aigo-studio",
+  "version": "1.0.0",
+  "description": "AIGO Studio — AIGO 星璨大岚机箱双副屏主题与硬件监控",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "preview": "node server.js --preview",
+    "test": "node --test *.test.js",
+    "build:binaries": "pwsh -NoProfile -File build.ps1",
+    "build:single": "pwsh -NoProfile -File build-single.ps1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}

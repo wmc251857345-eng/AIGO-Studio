@@ -1,0 +1,16 @@
+{
+  "vendorId": 7531,
+  "productId": 352,
+  "screens": [
+    {
+      "name": "左屏",
+      "serial": "把左屏的序列号填在这里"
+    },
+    {
+      "name": "右屏",
+      "serial": "把右屏的序列号填在这里"
+    }
+  ],
+  "openTimeoutMs": 5500,
+  "ffmpegPath": ""
+}

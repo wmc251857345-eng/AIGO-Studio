@@ -1,0 +1,24 @@
+# 本机正在使用的安装与启动脚本（含个人素材与真实硬件配置）——不入库
+/direct-runtime/
+/start.bat
+/stop.bat
+# 打包产物与校验文件
+/release/
+# 应用依赖与运行时（由 npm ci / 复制 node.exe 生成）
+/app/node_modules/
+/app/node.exe
+# 生成的二进制（build.ps1 重建）
+/app/*.exe
+# 运行时数据与本机配置
+/app/data/
+/app/preview-data/
+/app/check-data/
+/app/hardware.json
+/app/themes/
+/app/local/
+/app/assets/dream/
+# 日志与临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
