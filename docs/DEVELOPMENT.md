@@ -88,6 +88,8 @@ Copy-Item (Get-Command node).Source .\node.exe   # 准备运行时（构建产�
 
 `AppHost.cs` 中的 `Version` 必须与 `app/package.json` 的 `version` 一致，脚本会检查。
 
+> 本机自用包：把个人素材（`app/assets/dream/`、`app/local/`、`app/themes/`）放好后执行 `./build-single.ps1 -IncludePrivate -Output ..\release\AIGO-Studio-1.0.0-win-x64-personal.exe`，即可生成包含「绮丽幻梦」等本机片源的完整单文件 EXE。这类素材已在 `.gitignore` 中忽略，**不要上传到公开仓库或 Release**。
+
 ## 架构与数据流
 
 ```text

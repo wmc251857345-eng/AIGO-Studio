@@ -1,7 +1,9 @@
 [CmdletBinding()]
 param(
     [string]$Output,
-    [switch]$KeepStage
+    [switch]$KeepStage,
+    # 仅本机自用包：把 app/assets/dream、app/local 与 app/themes 一并打入（这些素材不入库、不上传）
+    [switch]$IncludePrivate
 )
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
@@ -35,6 +37,12 @@ try {
     Copy-Item (Join-Path $here 'node_modules') (Join-Path $payload 'node_modules') -Recurse
     # 若本机放有 themes 片段目录，一并打入；公开仓库默认不带
     if (Test-Path -LiteralPath (Join-Path $here 'themes')) { Copy-Item (Join-Path $here 'themes') (Join-Path $payload 'themes') -Recurse }
+    if ($IncludePrivate) {
+        if (Test-Path -LiteralPath (Join-Path $here 'assets\dream')) { Copy-Item (Join-Path $here 'assets\dream') (Join-Path $payload 'assets\dream') -Recurse }
+        if (Test-Path -LiteralPath (Join-Path $here 'local')) { Copy-Item (Join-Path $here 'local') (Join-Path $payload 'local') -Recurse }
+    } elseif ((Test-Path -LiteralPath (Join-Path $here 'themes')) -or (Test-Path -LiteralPath (Join-Path $here 'local'))) {
+        Write-Warning '检测到本机个人素材；未带 -IncludePrivate，本次仅生成公开版（不含个人片源与原厂片段）。'
+    }
 
     $zip = Join-Path $stage 'payload.zip'
     Add-Type -AssemblyName System.IO.Compression.FileSystem
